@@ -1,58 +1,112 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MaterialApp(
-    debugShowCheckedModeBanner: false, // Remove a faixa de debug
-    home: HomePage(),
-  ));
+  runApp(
+    MyApp()
+    );
 }
 
-class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+class MyApp extends StatelessWidget {
+  MyApp({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: HomePage(),
+    );
+  }
 }
+class HomePage extends StatelessWidget {
+      HomePage({super.key});
 
-class _HomePageState extends State<HomePage> {
-  int contador = 0; // Variável para a lógica de programação
-
-  // Funções de incremento e decremento com alteração de estado
-  void decrement() {
-    setState(() {
-      contador--;
-    });
-  }
-
-  void increment() {
-    setState(() {
-      contador++;
-    });
-  }
-
-  // GETS para validar o estado e desabilitar botões
-  bool get isEmpty => contador <= 0;
-  bool get isFull => contador >= 10;
+      void decrement(){print('decrement');}
+      void increment(){print('increment');}
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        // Configuração da imagem de fundo
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/images/rickandmorty.jpg'),
+            image: AssetImage('assets/images/rickandmorty.jps'),
             fit: BoxFit.cover,
-          ),
+          )
         ),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center, // Centraliza o conteúdo
-          children:,
-            ),
-          ],
-        ),
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text('Pode Entrar!',
+          style: TextStyle(
+            fontSize: 26,
+            fontWeight: FontWeight.w700,
+            color: Color.fromARGB(255, 141, 4, 226),
+          ),
+          ),
+          const Padding(padding: EdgeInsets.all(50),
+          child: Text('0',
+          style: TextStyle(
+            fontSize: 26,
+            fontWeight: FontWeight.w700,
+            color: Color.fromARGB(255, 141, 4, 226),
+          ),
+          ),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              TextButton(onPressed: decrement,
+              style: TextButton.styleFrom(
+                backgroundColor: Colors.black,
+                fixedSize: const Size(45, 45),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(24),
+                ),
+              ),
+              child: Text('Sair',
+              style: TextStyle(
+                color: Colors.lightGreen,
+                fontSize: 16,
+              ),
+              ),
+              ),
+              SizedBox(width: 32,
+              ),
+              TextButton(onPressed: increment,
+               style: TextButton.styleFrom(
+                backgroundColor: Colors.black,
+                fixedSize: const Size(45, 45),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(24),
+                ),
+               ),
+              child: Text('Entrar',
+                style: TextStyle(
+                color: Colors.lightGreen,
+                fontSize: 16,
+                )
+              ),
+              ),
+            ],
+          )
+        ],
+      )
       ),
     );
   }
 }
 
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: Text('Hello World!'),
+        ),
+      ),
+    );
+  }
+}
